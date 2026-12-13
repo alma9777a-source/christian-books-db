@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기독교서고 — 기독교 서적 데이터베이스</title>
+<meta name="description" content="칼뱅 『기독교 강요』(1559) 라틴어 원문·영어 번역·한국어 번역 병렬 읽기와 검색. 공유 저작물 기반 기독교 서적 데이터베이스.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--ink:#1D1C1A;--ink2:#3F3C36;--mute:#5E5A52;--line:#DDD8CC;--line2:#CFC9BC;--paper:#F5F3EE;--card:#FFFFFF;
+  --navy:#1F3A5F;--red:#8A2F25;--green:#2B5535;--greenbg:#E2EDE1;--amber:#7A5410;--amberbg:#F4EAD3;--redbg:#F3E1DD;--nav:#1D1C1A;--navsel:#3A3833}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;font-size:15px}
+a{color:var(--navy)}a:hover{color:var(--red)}
+.serif{font-family:'Noto Serif KR','Iowan Old Style',Georgia,serif}
+.shell{min-height:100vh;display:flex}
+nav.side{width:232px;flex:none;background:var(--nav);color:var(--paper);padding:28px 18px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:700;padding:0 12px}
+.brand-sub{font-size:12px;color:#B9B3A6;padding:2px 12px 22px}
+nav.side a{display:block;padding:11px 12px;border-radius:6px;color:#DCD7CC;text-decoration:none;font-size:15px}
+nav.side a.on{background:var(--navsel);color:#fff;font-weight:500}
+nav.side .foot{margin-top:auto;font-size:12px;color:#8F897C;padding:0 12px;line-height:1.6}
+main{flex:1;min-width:0;padding:36px 44px 60px}
+h1{font-family:'Noto Serif KR',serif;font-size:28px;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 12px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.grid{display:grid;gap:14px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile .n{font-size:28px;font-weight:700;font-family:'Noto Serif KR',serif}
+.tile .l{font-size:13px;color:var(--mute);margin-top:2px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.b-pd{background:var(--greenbg);color:var(--green)}.b-ck{background:var(--amberbg);color:var(--amber)}.b-pr{background:var(--redbg);color:var(--red)}
+.b-warn{background:var(--amberbg);color:var(--amber)}
+.btn{min-height:40px;padding:0 15px;border-radius:8px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:hover{border-color:var(--navy)}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:14px;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+input[type=search],select,textarea{font:inherit;font-size:15px;border:1px solid var(--line2);border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink)}
+input[type=search]{min-height:46px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}.small{font-size:13px}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+mark{background:#F6E3A9;color:inherit;padding:0 1px;border-radius:2px}
+/* reader */
+.reader{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.toc{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding:14px}
+.toc .bk{font-weight:700;font-size:13px;margin:10px 0 4px;color:var(--mute)}
+.toc a{display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink2);font-size:14px}
+.toc a.on{background:var(--navy);color:#fff}
+.toc a .c{font-size:11px;opacity:.7}
+article.seg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:14px;scroll-margin-top:16px}
+article.seg.focus{border-color:var(--navy);box-shadow:0 0 0 2px #1F3A5F22}
+.seg-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-bottom:10px}
+.seg-head .ref{font-weight:700;color:var(--navy);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.col .lang{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+.col p{margin:0 0 10px;font-family:'Noto Serif KR',Georgia,serif;font-size:16px;line-height:1.85}
+.col .empty{color:var(--mute);font-size:13px;font-style:italic}
+.memo{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.memo summary{cursor:pointer;font-size:13px;color:var(--navy)}
+.memo textarea{width:100%;margin-top:8px;min-height:70px}
+.res{padding:16px 0;border-bottom:1px solid var(--line)}
+.res:last-child{border:0}
+.res .snip{font-family:'Noto Serif KR',Georgia,serif;line-height:1.75;margin:6px 0}
+.res .other{font-size:13px;color:var(--mute);line-height:1.6}
+.work{display:grid;gap:6px}
+.files{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
+.files li{padding:4px 0;border-top:1px solid #EEEBE4;display:flex;gap:8px;justify-content:space-between}
+.step{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.d-done{background:var(--green)}.d-part{background:#B08A2E}.d-todo{background:var(--line2)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:860px){
+  .shell{flex-direction:column}
+  nav.side{width:auto;height:auto;position:static;flex-direction:row;flex-wrap:wrap;padding:12px;gap:2px}
+  .brand-sub,nav.side .foot{display:none}.brand{width:100%;padding:4px 8px 8px}
+  nav.side a{padding:8px 10px;font-size:14px}
+  main{padding:22px 16px 48px}
+  .reader{grid-template-columns:1fr}.toc{position:static;max-height:260px}
+}
+
+.note{background:#FBF7EC;border:1px solid #EADFBF;border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.65;color:var(--ink2)}
+.loading{color:var(--mute);padding:24px 0}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="side" aria-label="주 메뉴">
+    <div class="brand">기독교서고</div>
+    <div class="brand-sub">Christian Books Database</div>
+    <a href="#/" data-nav="home">처음</a>
+    <a href="#/read/1.1" data-nav="read">원문 병렬 읽기</a>
+    <a href="#/search" data-nav="search">검색</a>
+    <a href="#/library" data-nav="library">자료 목록 · 저작권</a>
+    <a href="#/about" data-nav="about">소개 · 출처</a>
+    <div class="foot">공유 저작물 기반 · 읽기 전용</div>
+  </nav>
+  <main id="view" tabindex="-1"><p class="loading">불러오는 중…</p></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const view = $('#view');
+const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); };
+const paras = (t) => t ? t.split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join('') : '';
+const licBadge = (l, ko) => `<span class="badge ${l === 'public_domain' ? 'b-pd' : l === 'protected' ? 'b-pr' : 'b-ck'}">${esc(ko || l)}</span>`;
+let langs = { la: true, en: true, ko: true };
+try { langs = JSON.parse(localStorage.getItem('langs')) || langs; } catch (e) {}
+
+// ---------- 데이터 ----------
+let META; const BOOKS = {};
+const meta = async () => META ||= await (await fetch('data/meta.json')).json();
+const book = async (b) => BOOKS[b] ||= await (await fetch(`data/inst${b}.json`)).json();
+// 절 레코드: [section, la, en, ko, ko_status, aligned, la_page, en_page]
+const S = (b, c, r) => ({ b, c, s: r[0], ref: `Inst. ${b}.${c}.${r[0]}`, la: r[1], en: r[2], ko: r[3], kos: r[4], ok: r[5], lp: r[6], ep: r[7] });
+
+// ---------- 처음 ----------
+async function home() {
+  const m = await meta();
+  view.innerHTML = `
+    <h1>기독교 서적 데이터베이스</h1>
+    <p class="sub">칼뱅 『기독교 강요』(1559)를 라틴어 원문 · 영어 번역 · 한국어 번역으로 나란히 읽고 찾습니다.</p>
+    <form class="card row" id="qs" role="search" style="margin-bottom:18px">
+      <input type="search" name="q" placeholder="예: 경건 · justified by faith · praedestin*" style="flex:1;min-width:200px" aria-label="검색어">
+      <button class="btn pri">검색</button>
+    </form>
+    <div class="grid tiles" style="margin-bottom:18px">
+      <div class="card tile"><div class="n">${m.segments.toLocaleString()}</div><div class="l">절 (4권 80장)</div></div>
+      <div class="card tile"><div class="n">${Math.floor(m.aligned * 100 / m.segments)}%</div><div class="l">라틴어·영어 정렬 확인</div></div>
+      <div class="card tile"><div class="n">${m.ko}</div><div class="l">한국어 번역 절 (AI 초벌 포함)</div></div>
+      <div class="card tile"><div class="n">${m.works.length}</div><div class="l">등록 자료(종)</div></div>
+    </div>
+    <div class="card"><h2>바로 읽기</h2><div class="grid" style="gap:8px">
+      ${[['1.1.1', '하나님을 아는 지식과 우리를 아는 지식'], ['1.3.1', '신성에 대한 감각'], ['2.8.1', '십계명 해설의 시작'], ['3.11.2', '칭의의 정의'], ['3.20.34', '주기도문 해설'], ['3.21.1', '예정론의 시작'], ['4.1.1', '교회론의 시작']]
+        .map(([r, t]) => `<a class="btn" href="#/read/${r}" style="justify-content:space-between"><b>Inst. ${r}</b><span class="muted small">${t}</span></a>`).join('')}
+    </div></div>
+    <p class="note" style="margin-top:16px">한국어 번역은 라틴어 원문을 기준으로 한 <b>AI 초벌 번역</b>이며 검토 중입니다. 인용하실 때는 원문과 대조해 주세요. 영어 본문은 1845년 판 스캔본을 글자 인식(OCR)한 것이라 오탈자가 남아 있을 수 있습니다.</p>`;
+  $('#qs').onsubmit = (e) => { e.preventDefault(); location.hash = '#/search?q=' + encodeURIComponent(e.target.q.value); };
+}
+
+// ---------- 읽기 ----------
+async function reader(ref) {
+  const n = (ref.match(/\d+/g) || ['1', '1']).map(Number);
+  const [b, c, focus] = [n[0] || 1, n[1] || 1, n[2]];
+  const [m, bk] = await Promise.all([meta(), book(b)]);
+  const rows = (bk[String(c)] || []).map((r) => S(b, c, r));
+  if (!rows.length) { view.innerHTML = `<p>${b}권 ${c}장이 없습니다.</p>`; return; }
+  const all = Object.entries(m.toc).flatMap(([bb, chs]) => chs.map((x) => [+bb, x.c]));
+  const i = all.findIndex(([bb, cc]) => bb === b && cc === c);
+  const prev = all[i - 1], next = all[i + 1];
+  const keys = ['la', 'en', 'ko'].filter((k) => langs[k]);
+  const checks = rows.filter((s) => !s.ok).length;
+  const koHead = (s) => !s.ko ? '한국어 · 번역 준비 중' : `한국어 · <span class="badge ${s.kos === 'reviewed' ? 'b-pd' : 'b-warn'}" style="letter-spacing:0">${s.kos === 'reviewed' ? '검토 완료' : 'AI 초벌'}</span>`;
+  const names = { la: '라틴어 원문 · Tholuck 1874', en: '영어 · Beveridge 1845' };
+  view.innerHTML = `
+    <div class="reader">
+      <aside class="card toc" aria-label="목차">
+        ${Object.entries(m.toc).map(([bb, chs]) => `<div class="bk">${bb}권</div>${chs.map((x) => `<a href="#/read/${bb}.${x.c}" class="${+bb === b && x.c === c ? 'on' : ''}" title="${esc(x.first)}"><span>${x.c}장</span><span class="c">${x.n}절${x.ko ? ' · 한' + x.ko : ''}</span></a>`).join('')}`).join('')}
+      </aside>
+      <div>
+        <div class="small muted">장 칼뱅 · 기독교 강요 (1559)</div>
+        <h1>기독교 강요 ${b}권 ${c}장</h1>
+        <p class="sub">${rows.length}절${checks ? ` · <span class="badge b-warn" title="한쪽 판본에서 절 번호를 못 읽어 앞뒤 절이 섞였을 수 있는 절">정렬 점검 ${checks}</span>` : ''}</p>
+        <div class="row" style="justify-content:space-between;margin-bottom:16px">
+          <div class="row" role="group" aria-label="표시할 언어">
+            ${[['la', '라틴어'], ['en', '영어'], ['ko', '한국어']].map(([k, l]) => `<button class="pill" data-lang="${k}" aria-pressed="${!!langs[k]}">${l}</button>`).join('')}
+          </div>
+          <div class="row">
+            ${prev ? `<a class="btn" href="#/read/${prev[0]}.${prev[1]}">← 이전 장</a>` : ''}
+            ${next ? `<a class="btn" href="#/read/${next[0]}.${next[1]}">다음 장 →</a>` : ''}
+          </div>
+        </div>
+        ${rows.map((s) => `
+          <article class="seg ${s.s === focus ? 'focus' : ''}" id="s${s.s}">
+            <div class="seg-head">
+              <span class="ref">${esc(s.ref)}</span>
+              <span>${s.ok ? '' : '<span class="badge b-warn">⚠ 정렬 점검</span> '}라 p.${s.lp ?? '?'} · 영 p.${s.ep ?? '?'}
+                <button class="btn" style="min-height:28px;padding:0 9px;font-size:12px" data-copy="${s.s}">인용 복사</button>
+                <button class="btn" style="min-height:28px;padding:0 9px;font-size:12px" data-link="${s.s}">링크</button></span>
+            </div>
+            <div class="cols">${keys.map((k) => `<div class="col"><div class="lang">${k === 'ko' ? koHead(s) : names[k]}</div>${s[k] ? paras(s[k]) : `<div class="empty">${k === 'ko' ? '아직 번역이 없습니다' : '이 판본에서 절 번호를 찾지 못함 — 앞 절에 붙어 있을 수 있음'}</div>`}</div>`).join('')}</div>
+          </article>`).join('')}
+        <div class="row" style="justify-content:flex-end">
+          ${next ? `<a class="btn pri" href="#/read/${next[0]}.${next[1]}">다음 장 →</a>` : ''}
+        </div>
+      </div>
+    </div>`;
+  view.querySelectorAll('[data-lang]').forEach((btn) => btn.onclick = () => {
+    const k = btn.dataset.lang;
+    if (langs[k] && Object.values(langs).filter(Boolean).length === 1) return;
+    langs[k] = !langs[k]; localStorage.setItem('langs', JSON.stringify(langs)); route();
+  });
+  view.querySelectorAll('[data-copy]').forEach((btn) => btn.onclick = () => {
+    const s = rows.find((x) => x.s === +btn.dataset.copy);
+    const txt = [s.ko && langs.ko && s.ko, s.la, s.en].filter(Boolean).join('\n\n') +
+      `\n\n— 칼뱅, 기독교 강요 ${b}.${c}.${s.s} (라틴어 Tholuck 1874 p.${s.lp} / 영역 Beveridge 1845 p.${s.ep}${s.ko && langs.ko ? (s.kos === 'reviewed' ? ' / 한역 검토본' : ' / 한역 AI 초벌·미검토') : ''})`;
+    navigator.clipboard.writeText(txt).then(() => toast('인용문을 복사했습니다'), () => toast('복사하지 못했습니다'));
+  });
+  view.querySelectorAll('[data-link]').forEach((btn) => btn.onclick = () => {
+    const u = location.href.split('#')[0] + `#/read/${b}.${c}.${btn.dataset.link}`;
+    navigator.clipboard.writeText(u).then(() => toast('이 절의 링크를 복사했습니다'), () => toast(u));
+  });
+  if (focus) $('#s' + focus)?.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+}
+
+// ---------- 검색 (브라우저 안에서) ----------
+const fold = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC').toLowerCase(); // 악센트만 지우고 한글은 다시 합침
+const STOP = new Set('a an and as at be by for from in into is it of on or that the this to was with'.split(' '));
+const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function stem(w) { // 영어 어간 처리(간단): justified/justifies/justifying → justif
+  for (const suf of ['ations', 'ation', 'ing', 'ied', 'ies', 'ed', 'es', 's', 'ly', 'y']) if (w.length - suf.length >= 4 && w.endsWith(suf)) return w.slice(0, -suf.length);
+  return w;
+}
+function compile(q, lang) {
+  const parts = []; const neg = [];
+  q.replace(/(NOT\s+)?("([^"]+)"|\S+)/g, (_, not, tok, phrase) => {
+    let re;
+    if (phrase) re = new RegExp(reEsc(fold(phrase)).replace(/\s+/g, '\\s+'), 'g');
+    else {
+      const w = fold(tok);
+      if (/^[a-z]+$/.test(w) && STOP.has(w) && /\s/.test(q.trim())) return '';
+      if (/[가-힣]/.test(w)) re = new RegExp(reEsc(w), 'g');
+      else if (w.endsWith('*')) re = new RegExp('\\b' + reEsc(w.slice(0, -1)) + '\\w*', 'g');
+      else if (lang !== 'la' && /^[a-z]+$/.test(w)) re = new RegExp('\\b' + reEsc(stem(w)) + '\\w*', 'g');
+      else re = new RegExp('\\b' + reEsc(w) + '\\b', 'g');
+    }
+    (not ? neg : parts).push(re); return '';
+  });
+  return { parts, neg };
+}
+async function search(params) {
+  const q = (params.get('q') || '').trim(), lang = params.get('lang') || 'all';
+  view.innerHTML = `
+    <h1>검색</h1>
+    <p class="sub">여러 단어는 모두 포함 · "따옴표"는 구절 · NOT 은 제외 · 접두어* (라틴어: praedestin*, justific*). 영어는 justify 로 justified·justifies 도 찾습니다.</p>
+    <form class="card row" id="sf" role="search" style="margin-bottom:14px">
+      <input type="search" name="q" value="${esc(q)}" placeholder="검색어" style="flex:1;min-width:200px" aria-label="검색어">
+      <select name="lang" aria-label="언어">${[['all', '전체'], ['ko', '한국어'], ['en', '영어'], ['la', '라틴어']].map(([v, l]) => `<option value="${v}" ${v === lang ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <button class="btn pri">검색</button>
+    </form>
+    <div class="row small" style="margin:0 0 16px;gap:6px">예시:
+      ${['경건', 'justified by faith', 'praedestin*', '"knowledge of God"', 'sacrament NOT mass', 'pietas'].map((x) => `<a class="badge" style="background:#EEEBE4;text-decoration:none" href="#/search?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}
+    </div>
+    <div id="results" class="card">${q ? '<p class="loading">본문을 불러와 찾는 중… (처음 한 번은 몇 초 걸립니다)</p>' : '<p class="muted">검색어를 넣으세요.</p>'}</div>`;
+  $('#sf').onsubmit = (e) => { e.preventDefault(); location.hash = `#/search?q=${encodeURIComponent(e.target.q.value)}&lang=${e.target.lang.value}`; };
+  if (!q) return;
+  const m = await meta();
+  await Promise.all(Object.keys(m.toc).map(book));
+  const langsToSearch = lang === 'all' ? ['ko', 'en', 'la'] : [lang];
+  const out = [];
+  for (const [b, chs] of Object.entries(BOOKS)) for (const [c, rs] of Object.entries(chs)) for (const r of rs) {
+    const s = S(+b, +c, r);
+    let best = null;
+    for (const L of langsToSearch) {
+      if (!s[L]) continue;
+      const { parts, neg } = compile(q, L);
+      const t = fold(s[L]);
+      if (!parts.length || neg.some((re) => (re.lastIndex = 0, re.test(t)))) continue;
+      let score = 0, first = -1, ok = true;
+      for (const re of parts) {
+        re.lastIndex = 0; const hits = t.match(re);
+        if (!hits) { ok = false; break; }
+        score += hits.length; re.lastIndex = 0; const mm = re.exec(t); if (first < 0 || mm.index < first) first = mm.index;
+      }
+      if (ok && /\s/.test(q) && !/["*]|NOT\s/.test(q) && t.includes(fold(q))) score += 20; // 검색어 그대로 붙어 나오면 우선
+      if (ok && (!best || score > best.score)) best = { L, score, first, parts };
+    }
+    if (best) out.push({ s, ...best });
+  }
+  out.sort((a, b) => b.score - a.score);
+  const box = $('#results');
+  if (!out.length) { box.innerHTML = `<p>결과가 없습니다. ${lang !== 'en' ? '라틴어는 고전 철자와 접두어*를 쓰세요 (예: praedestin*, coel*).' : ''}</p>`; return; }
+  const snip = (text, parts, at) => {
+    const st = Math.max(0, at - 70), piece = text.slice(st, st + 240); let h = esc(piece);
+    const f = fold(piece);
+    const marks = [];
+    for (const re of parts) { const g = new RegExp(re.source, 'g'); let mm; while ((mm = g.exec(f))) { marks.push([mm.index, mm.index + mm[0].length]); if (!mm[0].length) break; } }
+    marks.sort((a, b) => b[0] - a[0]);
+    let raw = piece; for (const [a, z] of marks) raw = raw.slice(0, a) + '\u0001' + raw.slice(a, z) + '\u0002' + raw.slice(z);
+    h = esc(raw).replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>');
+    return (st ? '…' : '') + h + '…';
+  };
+  const LN = { ko: '한', en: '영', la: '라' };
+  box.innerHTML = `<div class="small muted">${out.length}건${out.length > 60 ? ' · 앞 60건' : ''} · 관련도 순</div>` + out.slice(0, 60).map(({ s, L, first, parts }) => `
+    <div class="res">
+      <div class="row" style="justify-content:space-between"><a href="#/read/${s.b}.${s.c}.${s.s}"><b>${esc(s.ref)}</b></a>
+        <span class="small muted">[${LN[L]}] 라 p.${s.lp ?? '?'} · 영 p.${s.ep ?? '?'} ${s.ok ? '' : '<span class="badge b-warn">⚠ 정렬 점검</span>'}</span></div>
+      <div class="snip">${snip(s[L], parts, first)}</div>
+      ${(() => { const o = L === 'la' ? (s.ko || s.en) : s.la; return o ? `<div class="other">↔ ${esc(o.slice(0, 200))}…</div>` : ''; })()}
+    </div>`).join('');
+}
+
+// ---------- 자료 목록 ----------
+async function library() {
+  const m = await meta();
+  const stageName = { 1: '1단계 · 개혁주의·청교도', 2: '2단계 · 대각성·19세기', 3: '3단계 · 교부·중세' };
+  const statusKo = { downloaded: '수집 완료', url_found: '주소 확인', planned: '예정', partial: '일부' };
+  const groups = {}; m.works.forEach((w) => (groups[w.stage] ||= []).push(w));
+  view.innerHTML = `<h1>자료 목록 · 저작권</h1><p class="sub">${m.works.length}종 · 원본 스캔본은 Internet Archive 에서 열립니다.</p>` +
+    Object.keys(groups).sort().map((g) => `<h2 style="margin-top:22px">${esc(stageName[g] || g + '단계')}</h2>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      ${groups[g].map((w) => `<div class="card work">
+        <div class="row" style="justify-content:space-between"><b class="serif" style="font-size:17px">${esc(w.title_ko || w.title)}</b>${licBadge(w.license, w.license_ko)}</div>
+        <div class="small muted">${[w.author_ko || w.author, w.year, w.title].filter(Boolean).map(esc).join(' · ')}</div>
+        <div class="small">${esc(w.edition)}</div>
+        <div class="row small"><span class="badge" style="background:#EEEBE4">${esc(statusKo[w.status] || w.status)}</span>
+          ${w.segments ? `<a class="badge b-pd" href="#/read/1.1" style="text-decoration:none">병렬 ${w.segments.toLocaleString()}절 · 읽기</a>` : ''}</div>
+        ${w.reason ? `<div class="small muted">${esc(w.reason)}</div>` : ''}
+        ${w.files.length ? `<details><summary class="small" style="cursor:pointer;color:var(--navy)">원본 스캔본 ${w.files.length}개</summary><ul class="files">
+          ${w.files.map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label)}</a><span class="muted mono">${f.mb} MB</span></li>`).join('')}</ul></details>` : ''}
+      </div>`).join('')}</div>`).join('');
+}
+
+// ---------- 소개 ----------
+async function about() {
+  const m = await meta();
+  view.innerHTML = `<h1>소개 · 출처</h1>
+    <div class="card" style="line-height:1.8">
+      <h2>무엇인가요</h2>
+      <p>기독교 서적을 원문과 번역으로 나란히 읽고 찾을 수 있도록 만든 데이터베이스입니다. 지금은 장 칼뱅의 『기독교 강요』(1559년 최종판) 전체 4권 80장 ${m.segments.toLocaleString()}절이 들어 있습니다.</p>
+      <h2>본문 출처</h2>
+      <ul>
+        <li>라틴어: <i>Institutio Christianae Religionis</i>, ed. A. Tholuck, Edinburgh 1874 (Internet Archive 스캔본)</li>
+        <li>영어: Henry Beveridge 역, <i>Institutes of the Christian Religion</i>, Edinburgh: Calvin Translation Society, 1845 (Internet Archive 스캔본)</li>
+        <li>둘 다 저작권 보호 기간이 끝난 공유 저작물입니다.</li>
+      </ul>
+      <h2>한국어 번역</h2>
+      <p>라틴어 원문을 기준으로, 영어 번역을 참고해 AI(Claude)로 만든 <b>초벌 번역</b>입니다. 검토를 마친 절은 '검토 완료'로 표시됩니다. 지금은 일부 절만 번역되어 있습니다.</p>
+      <h2>알려진 한계</h2>
+      <ul>
+        <li>스캔본을 글자 인식(OCR)한 본문이라 오탈자가 남아 있습니다.</li>
+        <li>라틴어·영어의 절 짝은 ${Math.floor(m.aligned * 100 / m.segments)}%가 확인되었고, 나머지는 '정렬 점검'으로 표시됩니다. 한쪽 판본에서 절 번호를 읽지 못해 앞뒤 절이 붙어 있을 수 있습니다.</li>
+        <li>쪽 번호(p.)는 각 판본의 인쇄 쪽입니다.</li>
+      </ul>
+      <p class="small muted">데이터 생성: ${esc(m.built_at.replace('T', ' '))}</p>
+    </div>`;
+}
+
+// ---------- 라우터 ----------
+async function route() {
+  const h = location.hash.slice(1) || '/';
+  const [path, qs] = h.split('?');
+  const seg = path.split('/').filter(Boolean);
+  const name = seg[0] || 'home';
+  document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === name));
+  try {
+    if (name === 'read') await reader(seg[1] || '1.1');
+    else if (name === 'search') await search(new URLSearchParams(qs || ''));
+    else if (name === 'library') await library();
+    else if (name === 'about') await about();
+    else await home();
+    document.title = ({ home: '', read: '읽기 · ', search: '검색 · ', library: '자료 목록 · ', about: '소개 · ' }[name] || '') + '기독교서고';
+  } catch (e) { view.innerHTML = `<p style="color:var(--red)">불러오지 못했습니다: ${esc(e.message)}</p>`; }
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
