@@ -125,7 +125,7 @@ const book = async (b) => BOOKS[b] ||= await (await fetch(`data/inst${b}.json` +
 const WORKS = {}; // 단일 언어 서적 데이터: 작품 id → {장: [[절, 영어, 한국어, 한국어 상태, 쪽]]}
 const work = async (id, v) => WORKS[id + (v ? '_v' + v : '')] ||= await (await fetch(`data/${id}${v ? '_v' + v : ''}.json` + V())).json();
 const CAL = 'calvin_institutes_1559';
-const W = (bk, b, c, r) => ({ work: bk.id, b, c, s: r[0], ref: bk.multi ? `${bk.abbr} ${b}.${c}.${r[0]}` : `${bk.abbr} ${c}.${r[0]}`, la: '', en: r[1], ko: r[2], kos: r[3], ok: 1, ep: r[4], single: true, bk });
+const W = (bk, b, c, r) => ({ work: bk.id, b, c, s: r[0], ref: bk.multi ? `${bk.abbr} ${b}.${c}.${r[0]}` : `${bk.abbr} ${c}.${r[0]}`, la: r[5] || '', en: r[1], ko: r[2], kos: r[3], ok: r[5] ? 0 : 1, ep: r[4], single: true, bk });
 const readHref = (wid, b, c, s) => wid && wid !== CAL ? `#/read/${wid}/${MULTI.has(wid) ? b + '.' : ''}${c}${s ? '.' + s : ''}` : `#/read/${b}.${c}${s ? '.' + s : ''}`;
 // 절 레코드: [section, la, en, ko, ko_status, aligned, la_page, en_page]
 const S = (b, c, r) => ({ b, c, s: r[0], ref: `Inst. ${b}.${c}.${r[0]}`, la: r[1], en: r[2], ko: r[3], kos: r[4], ok: r[5], lp: r[6], ep: r[7] });
@@ -232,7 +232,7 @@ async function singleReader(wid, ref) {
   if (!rows.length) { view.innerHTML = `<p>${bk.multi ? b + '권 ' : ''}${c}장이 없습니다.</p>`; return; }
   const i = bk.toc.findIndex((x) => x.b === b && x.c === c), prev = bk.toc[i - 1], next = bk.toc[i + 1];
   const head = bk.toc[i].h;
-  const showKo = langs.ko && rows.some((s) => s.ko);
+  const showKo = langs.ko && rows.some((s) => s.ko), showLa = langs.la && rows.some((s) => s.la);
   view.innerHTML = `
     <div class="reader">
       <aside class="card toc" aria-label="목차">
@@ -243,7 +243,7 @@ async function singleReader(wid, ref) {
       <div>
         <div class="small muted">${esc(bk.author_ko)} · ${esc(bk.title_ko)} (${esc(bk.year)}) · ${esc(bk.title)}</div>
         <h1>${bk.multi ? b + '권 ' : ''}${c}. ${esc(head)}</h1>
-        <p class="sub">${rows.length}절 · 영어 원문 (${esc(bk.edition)})</p>
+        <p class="sub">${rows.length}절 · 영어 원문 (${esc(bk.edition)})${rows.some((s) => s.la) ? ' · 라틴어 원문 병렬 — 장 단위로 대응하며 절 경계는 근사(⚠)' : ''}</p>
         <div class="row" style="justify-content:flex-end;margin-bottom:16px">
           ${prev ? `<a class="btn" href="${readHref(wid, prev.b, prev.c)}">← 이전 장</a>` : ''}
           ${next ? `<a class="btn" href="${readHref(wid, next.b, next.c)}">다음 장 →</a>` : ''}
@@ -257,6 +257,7 @@ async function singleReader(wid, ref) {
                 <button class="btn" style="min-height:28px;padding:0 9px;font-size:12px" data-link="${s.s}">링크</button></span>
             </div>
             <div class="cols">
+              ${showLa && s.la ? `<div class="col la"><div class="lang">라틴어 원문 <span class="badge b-warn" title="장 단위로 대응, 절 경계는 글자 수 비율로 나눈 근사치">⚠ 근사</span></div>${paras(s.la)}</div>` : ''}
               <div class="col"><div class="lang">영어 원문</div>${paras(s.en)}</div>
               ${showKo ? `<div class="col"><div class="lang">한국어${s.ko ? ` · <span class="badge ${s.kos === 'reviewed' ? 'b-pd' : 'b-warn'}" style="letter-spacing:0">${s.kos === 'reviewed' ? '검토 완료' : 'AI 초벌'}</span>` : ' · 번역 준비 중'}</div>${s.ko ? paras(s.ko) : ''}</div>` : ''}
             </div>
