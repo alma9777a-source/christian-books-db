@@ -115,7 +115,9 @@ try { langs = JSON.parse(localStorage.getItem('langs')) || langs; } catch (e) {}
 
 // ---------- 데이터 ----------
 let META; const BOOKS = {};
-const MULTI = new Set(); // 여러 권짜리 서적(오웬 전집): 주소·인용이 권.장.절
+const MULTI = new Set();
+const VOL = (bk, b) => bk.id === 'turretin_institutio_elencticae' ? `Locus ${b}` : `${b}권`; // 투레티누스는 권 대신 주제(Locus)
+const SHORT = (bk, h) => bk.id === 'turretin_institutio_elencticae' ? (h || '').replace(/^Locus \d+\. [^—]+— /, '') : h; // 여러 권짜리 서적(오웬 전집): 주소·인용이 권.장.절
 const meta = async () => {
   if (!META) { META = await (await fetch('data/meta.json', { cache: 'no-cache' })).json(); META.books.forEach((b) => b.multi && MULTI.add(b.id)); } // 새로 올린 데이터를 바로 받도록
   return META;
@@ -229,21 +231,21 @@ async function singleReader(wid, ref) {
   const [b, c, focus] = bk.multi ? [n[0] || bk.vols[0], n[1] || (bk.toc.find((x) => x.b === (n[0] || bk.vols[0])) || {}).c || 1, n[2]] : [1, n[0] || 1, n[1]];
   const data = await work(wid, bk.multi ? b : 0);
   const rows = (data[String(c)] || []).map((r) => W(bk, b, c, r));
-  if (!rows.length) { view.innerHTML = `<p>${bk.multi ? b + '권 ' : ''}${c}장이 없습니다.</p>`; return; }
+  if (!rows.length) { view.innerHTML = `<p>${bk.multi ? VOL(bk, b) + ' ' : ''}${c}장이 없습니다.</p>`; return; }
   const i = bk.toc.findIndex((x) => x.b === b && x.c === c), prev = bk.toc[i - 1], next = bk.toc[i + 1];
   const head = bk.toc[i].h;
-  const showKo = langs.ko && rows.some((s) => s.ko), showLa = langs.la && rows.some((s) => s.la);
+  const showKo = langs.ko && rows.some((s) => s.ko), laOnly = !!bk.la_only, showLa = (langs.la || laOnly) && rows.some((s) => s.la);
   view.innerHTML = `
     <div class="reader">
       <aside class="card toc" aria-label="목차">
         <div class="bk">${esc(bk.title_ko)}</div>
-        ${bk.multi ? `<div class="row" style="gap:4px;padding:4px 8px 8px;flex-wrap:wrap">${bk.vols.map((v) => `<a class="badge" style="text-decoration:none;${v === b ? 'background:var(--navy);color:#fff' : 'background:#EEEBE4'}" href="${readHref(wid, v, bk.toc.find((x) => x.b === v).c)}">${v}권</a>`).join('')}</div>` : ''}
-        ${bk.toc.filter((x) => x.b === b).map((x) => `<a href="${readHref(wid, x.b, x.c)}" class="${x.c === c ? 'on' : ''}" title="${esc(x.h)}"><span>${x.c}. ${esc(x.h.slice(0, 26))}</span><span class="c">${x.n}절${x.ko ? ' · 한' + x.ko : ''}</span></a>`).join('')}
+        ${bk.multi ? `<div class="row" style="gap:4px;padding:4px 8px 8px;flex-wrap:wrap">${bk.vols.map((v) => `<a class="badge" style="text-decoration:none;${v === b ? 'background:var(--navy);color:#fff' : 'background:#EEEBE4'}" href="${readHref(wid, v, bk.toc.find((x) => x.b === v).c)}">${bk.id === 'turretin_institutio_elencticae' ? v : v + '권'}</a>`).join('')}</div>` : ''}
+        ${bk.toc.filter((x) => x.b === b).map((x) => `<a href="${readHref(wid, x.b, x.c)}" class="${x.c === c ? 'on' : ''}" title="${esc(x.h)}"><span>${laOnly ? '' : x.c + '. '}${esc(SHORT(bk, x.h).slice(0, 30))}</span><span class="c">${x.n}절${x.ko ? ' · 한' + x.ko : ''}</span></a>`).join('')}
       </aside>
       <div>
         <div class="small muted">${esc(bk.author_ko)} · ${esc(bk.title_ko)} (${esc(bk.year)}) · ${esc(bk.title)}</div>
-        <h1>${bk.multi ? b + '권 ' : ''}${c}. ${esc(head)}</h1>
-        <p class="sub">${rows.length}절 · 영어 원문 (${esc(bk.edition)})${rows.some((s) => s.la) ? ' · 라틴어 원문 병렬 — 장 단위로 대응하며 절 경계는 근사(⚠)' : ''}</p>
+        <h1>${bk.multi ? VOL(bk, b) + ' ' : ''}${laOnly ? '' : c + '. '}${esc(SHORT(bk, head))}</h1>
+        <p class="sub">${rows.length}절 · ${laOnly ? `라틴어 원문 (${esc(bk.edition)}, 스캔 OCR — 그리스어 인용은 깨져 있고, 질문 번호는 OCR 표제 기준이라 일부 어긋날 수 있음)` : `영어 원문 (${esc(bk.edition)})${rows.some((s) => s.la) ? ' · 라틴어 원문 병렬 — 장 단위로 대응하며 절 경계는 근사(⚠)' : ''}`}</p>
         <div class="row" style="justify-content:flex-end;margin-bottom:16px">
           ${prev ? `<a class="btn" href="${readHref(wid, prev.b, prev.c)}">← 이전 장</a>` : ''}
           ${next ? `<a class="btn" href="${readHref(wid, next.b, next.c)}">다음 장 →</a>` : ''}
@@ -257,8 +259,8 @@ async function singleReader(wid, ref) {
                 <button class="btn" style="min-height:28px;padding:0 9px;font-size:12px" data-link="${s.s}">링크</button></span>
             </div>
             <div class="cols">
-              ${showLa && s.la ? `<div class="col la"><div class="lang">라틴어 원문 <span class="badge b-warn" title="장 단위로 대응, 절 경계는 글자 수 비율로 나눈 근사치">⚠ 근사</span></div>${paras(s.la)}</div>` : ''}
-              <div class="col"><div class="lang">영어 원문</div>${paras(s.en)}</div>
+              ${showLa && s.la ? `<div class="col la"><div class="lang">라틴어 원문 ${laOnly ? '' : '<span class="badge b-warn" title="장 단위로 대응, 절 경계는 글자 수 비율로 나눈 근사치">⚠ 근사</span>'}</div>${paras(s.la)}</div>` : ''}
+              ${laOnly ? '' : `<div class="col"><div class="lang">영어 원문</div>${paras(s.en)}</div>`}
               ${showKo ? `<div class="col"><div class="lang">한국어${s.ko ? ` · <span class="badge ${s.kos === 'reviewed' ? 'b-pd' : 'b-warn'}" style="letter-spacing:0">${s.kos === 'reviewed' ? '검토 완료' : 'AI 초벌'}</span>` : ' · 번역 준비 중'}</div>${s.ko ? paras(s.ko) : ''}</div>` : ''}
             </div>
           </article>`).join('')}
@@ -267,7 +269,7 @@ async function singleReader(wid, ref) {
     </div>`;
   view.querySelectorAll('[data-copy]').forEach((btn) => btn.onclick = () => {
     const s = rows.find((x) => x.s === +btn.dataset.copy);
-    const txt = [s.ko && showKo && s.ko, s.en].filter(Boolean).join('\n\n') + `\n\n— ${bk.author}, ${bk.title} ${bk.multi ? b + '.' : ''}${c}.${s.s} (${bk.edition}${s.ep != null ? ' p.' + s.ep : ''})`;
+    const txt = [s.ko && showKo && s.ko, s.en || s.la].filter(Boolean).join('\n\n') + `\n\n— ${bk.author}, ${bk.title} ${bk.multi ? b + '.' : ''}${c}.${s.s} (${bk.edition}${s.ep != null ? ' p.' + s.ep : ''})`;
     navigator.clipboard.writeText(txt).then(() => toast('인용문을 복사했습니다'), () => toast('복사하지 못했습니다'));
   });
   view.querySelectorAll('[data-link]').forEach((btn) => btn.onclick = () => {
@@ -310,7 +312,7 @@ async function search(params) {
     <p class="sub">여러 단어는 모두 포함 · "따옴표"는 구절 · NOT 은 제외 · 접두어* (라틴어: praedestin*, justific*). 영어는 justify 로 justified·justifies 도 찾습니다.</p>
     <form class="card row" id="sf" role="search" style="margin-bottom:14px">
       <input type="search" name="q" value="${esc(q)}" placeholder="검색어" style="flex:1;min-width:200px" aria-label="검색어">
-      <select name="work" aria-label="서적"><option value="">모든 서적</option>${[{ id: CAL, title_ko: '기독교 강요' }, ...M0.books].map((w) => `<option value="${w.id}" ${w.id === only ? 'selected' : ''}>${esc(w.title_ko)}${w.multi ? ` (${w.vols.length}권 · 따로 검색)` : ''}</option>`).join('')}</select>
+      <select name="work" aria-label="서적"><option value="">모든 서적</option>${[{ id: CAL, title_ko: '기독교 강요' }, ...M0.books].map((w) => `<option value="${w.id}" ${w.id === only ? 'selected' : ''}>${esc(w.title_ko)}${w.multi ? ` (${w.vols.length}${w.id === 'turretin_institutio_elencticae' ? '주제' : '권'} · 따로 검색)` : ''}</option>`).join('')}</select>
       <select name="lang" aria-label="언어">${[['all', '전체'], ['ko', '한국어'], ['en', '영어'], ['la', '라틴어']].map(([v, l]) => `<option value="${v}" ${v === lang ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <button class="btn pri">검색</button>
     </form>
